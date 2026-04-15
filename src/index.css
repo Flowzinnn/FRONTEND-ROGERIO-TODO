@@ -1,0 +1,68 @@
+:root {
+  --primary-color: #646cff;
+  --primary-hover: #535bf2;
+  --bg-color: #87cefa;
+  --bg-gradient: linear-gradient(180deg, var(--bg-color) 0%, #eef9ff 100%);
+  --container-bg: #ffffff;
+  --text-main: #333333;
+  --text-muted: #888888;
+  --danger: #ff4d4f;
+  --danger-hover: #ff7875;
+  --success: #52c41a;
+  --success-hover: #73d13d;
+  --border-color: #e8e8e8;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --cloud-filter: brightness(1) opacity(1);
+}
+
+body.dark-mode {
+  --primary-color: #8c92ff;
+  --primary-hover: #a1a6ff;
+  --bg-color: #0d1326;
+  --bg-gradient: linear-gradient(180deg, var(--bg-color) 0%, #1a2340 50%, #2c3e50 100%);
+  --container-bg: #1e1e24;
+  --text-main: #f0f0f0;
+  --text-muted: #a0a0a0;
+  --border-color: #383840;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --cloud-filter: brightness(0.6) opacity(0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background: var(--bg-gradient);
+  background-color: var(--bg-color);
+  background-attachment: fixed;
+  color: var(--text-main);
+  transition: color 0.5s ease, background-color 0.5s ease;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#root {
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+input {
+  font-family: inherit;
+}

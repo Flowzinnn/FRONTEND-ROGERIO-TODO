@@ -1,0 +1,181 @@
+.environment-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.celestial-body {
+  position: absolute;
+  top: 60px;
+  right: 60px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  transition: transform 1.2s cubic-bezier(0.5, -0.4, 0.2, 1.2), opacity 0.8s, filter 0.2s;
+  z-index: 10;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.celestial-body:hover {
+  filter: brightness(1.15) contrast(1.1);
+}
+
+.celestial-body.visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.celestial-body.hidden {
+  transform: translateY(150vh);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sun-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3b0 0%, #ffdf00 40%, #ffb703 100%);
+  animation: pulse-sun 4s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-sun {
+  0% { transform: scale(1); box-shadow: 0 0 60px #ffdf00, 0 0 120px rgba(255, 165, 0, 0.6), inset 0 0 20px #fff; }
+  100% { transform: scale(1.05); box-shadow: 0 0 80px #ffdf00, 0 0 150px rgba(255, 165, 0, 0.8), inset 0 0 30px #fff; }
+}
+
+.moon-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f0f0f0 0%, #b0b0b0 100%);
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.7), inset -10px -10px 20px rgba(0,0,0,0.4);
+  animation: pulse-moon 4s ease-in-out infinite alternate;
+}
+
+.moon-inner::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.1);
+  box-shadow: 30px 10px 0 -5px rgba(0,0,0,0.1), 15px 40px 0 -2px rgba(0,0,0,0.1);
+}
+
+@keyframes pulse-moon {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.02); }
+}
+
+.cloud {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 100px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+  animation: float linear infinite;
+  z-index: -1;
+  filter: var(--cloud-filter);
+  transition: filter 1s ease;
+}
+
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 50%;
+  height: 120%;
+  top: -40%;
+  left: 15%;
+}
+
+.cloud::after {
+  width: 45%;
+  height: 100%;
+  top: -30%;
+  right: 15%;
+}
+
+/* Cloud Variations */
+.cloud-1 {
+  width: 120px;
+  height: 40px;
+  top: 15%;
+  animation-duration: 45s;
+  animation-delay: -10s;
+  opacity: 0.9;
+}
+
+.cloud-2 {
+  width: 180px;
+  height: 60px;
+  top: 30%;
+  animation-duration: 65s;
+  animation-delay: -30s;
+  opacity: 0.7;
+  transform: scale(0.8);
+}
+
+.cloud-3 {
+  width: 100px;
+  height: 35px;
+  top: 55%;
+  animation-duration: 35s;
+  animation-delay: -5s;
+  opacity: 0.8;
+}
+
+.cloud-4 {
+  width: 220px;
+  height: 70px;
+  top: 75%;
+  animation-duration: 80s;
+  animation-delay: -40s;
+  opacity: 0.6;
+  transform: scale(1.1);
+}
+
+.cloud-5 {
+  width: 150px;
+  height: 50px;
+  top: 10%;
+  animation-duration: 55s;
+  animation-delay: -60s;
+  opacity: 0.85;
+}
+
+.cloud-6 {
+  width: 140px;
+  height: 45px;
+  top: 85%;
+  animation-duration: 48s;
+  animation-delay: -20s;
+  opacity: 0.75;
+}
+
+@keyframes float {
+  0% { left: -300px; }
+  100% { left: 100vw; }
+}
+
+@media (max-width: 768px) {
+  .sun {
+    top: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+  }
+}
