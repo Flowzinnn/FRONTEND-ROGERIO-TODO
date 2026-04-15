@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
 import TodoForm from './components/TodoForm';
 import TodoList from './components/TodoList';
-import Environment from './components/Environment';
-import DateTime from './components/DateTime';
 import './App.css';
 
 function App() {
@@ -11,22 +9,9 @@ function App() {
     return savedTasks ? JSON.parse(savedTasks) : [];
   });
 
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    return localStorage.getItem('theme') === 'dark';
-  });
-
   useEffect(() => {
     localStorage.setItem('tasks', JSON.stringify(tasks));
   }, [tasks]);
-
-  useEffect(() => {
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-    if (isDarkMode) {
-      document.body.classList.add('dark-mode');
-    } else {
-      document.body.classList.remove('dark-mode');
-    }
-  }, [isDarkMode]);
 
   const addTask = (text) => {
     const newTask = {
@@ -56,14 +41,8 @@ function App() {
   const completedCount = tasks.filter(task => task.completed).length;
 
   return (
-    <>
-      <Environment 
-        isDarkMode={isDarkMode} 
-        toggleTheme={() => setIsDarkMode(prev => !prev)} 
-      />
-      <DateTime />
-      <div className="app-container">
-        <header className="app-header">
+    <div className="app-container">
+      <header className="app-header">
         <h1>Minhas Tarefas</h1>
         <p className="task-stats">
           {completedCount} de {tasks.length} concluídas
@@ -79,8 +58,7 @@ function App() {
           editTask={editTask}
         />
       </main>
-      </div>
-    </>
+    </div>
   );
 }
 
